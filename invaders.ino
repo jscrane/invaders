@@ -34,7 +34,7 @@ const uint32_t vblank = 1000000 / 60 / 2;
 
 void setup(void) {
 
-#if DEBUGGING == DEBUG_NONE
+#if DEBUGGING == DEBUG_NONE && defined(TERMINAL_SPEED)
 	Serial.begin(TERMINAL_SPEED);
 #endif
 
