@@ -12,13 +12,13 @@
 #if defined(DAC_SOUND)
 #include "sounds.h"
 
-DAC sound;
+DAC sound(DAC_SOUND, 44);
 const uint8_t *playing;
 #endif
 
 void IO::begin() {
 #if defined(DAC_SOUND)
-	sound.begin(DAC_SOUND, 11127);
+	sound.begin(11127);
 	DBG_INI("sound");
 #else
 	DBG_INI("no sound");
