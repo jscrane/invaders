@@ -21,8 +21,15 @@ prom f(romf, sizeof(romf));
 prom g(romg, sizeof(romg));
 prom h(romh, sizeof(romh));
 
+#if defined(USE_SNES)
+#include <snes.h>
+#include "snes_input.h"
+SNES snes_controller;
+snes_input input(snes_controller);
+#else
 kbd_input input;
 ps2_raw_kbd kbd(input);
+#endif
 IO io(input);
 Memory memory;
 i8080 cpu(memory);
@@ -55,6 +62,10 @@ void setup(void) {
 	// 7k screen RAM at 0x2400
 	memory.put(screen, SCREEN_BASE);
 
+#if defined(USE_SNES)
+	snes_controller.begin();
+	machine.register_pollable(input);
+#else
 	kbd.begin();
 	kbd.register_fnkey_handler([](uint16_t fn) {
 		switch(fn) {
@@ -71,6 +82,7 @@ void setup(void) {
 		}
 	});
 	machine.register_pollable(kbd);
+#endif
 
 	machine.interval_timer(vblank, [interrupt = 1] () mutable {
 		cpu.raise(interrupt);
@@ -78,7 +90,9 @@ void setup(void) {
 	});
 
 	machine.register_reset_handler([](bool) {
+#if !defined(USE_SNES)
 		kbd.reset();
+#endif
 		screen.begin();
 		input.reset();
 	});

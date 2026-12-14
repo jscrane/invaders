@@ -1,5 +1,4 @@
-Invaders
-========
+## Invaders
 
 Space Invaders emulation on various modern microcontrollers.
 
@@ -7,10 +6,9 @@ For more information, see this [thread](http://www.emutalk.net/threads/38177-Spa
 
 Kudos to [MoleskiCoder](https://github.com/MoleskiCoder/invaders) for pointers to sound emulation.
 
-This emulation requires a PS/2 keyboard.
+This emulation requires a PS/2 keyboard or a SNES controller.
 
-Keys
-----
+### Keyboard
 - 1: 1-player start
 - 2: 2-player start
 - 3: add coin
@@ -24,3 +22,15 @@ Keys
 - F1: machine reset
 - F6: save machine state to serial
 - F7: restore machine state from serial
+
+### SNES
+- `START`: 1-player start
+- `Y`: 2-player start
+- `X`: add coin
+- `Left`: player-1 left
+- `Right`: player-1 right
+- `R`: player-1 shoot
+- `B`: player-2 left
+- `A`: player-2 right
+- `L`: player-2 shoot
+- `SELECT`: pause

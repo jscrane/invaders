@@ -28,6 +28,7 @@ ifeq ($b, lilygo)
 BOARD := ttgo-t7-v14-mini32
 SERIAL_PORT := /dev/ttyACM0
 LIBRARIES += ESP32Lib
+CPPFLAGS += -DUSE_SNES
 
 else ifeq ($b, olimex)
 BOARD := esp32-sbc-fabgl
