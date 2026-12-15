@@ -1,6 +1,7 @@
 #pragma once
 
 #include <machine.h>
+#include <debounce.h>
 
 #include "switches.h"
 
@@ -13,8 +14,5 @@ public:
 
 private:
 	SNES &_snes;
-	bool _select_state = false;
-	bool _select_candidate = false;
-	uint32_t _select_changed_at = 0;
-	static constexpr unsigned long DEBOUNCE_MS = 30;
+	Debounce _pause;
 };
