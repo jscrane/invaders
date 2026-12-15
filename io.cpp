@@ -5,20 +5,20 @@
 #include <sound_dac.h>
 #include <debugging.h>
 
-#include "input_ports.h"
+#include "switches.h"
 #include "io.h"
 #include "config.h"
 
 #if defined(DAC_SOUND)
 #include "sounds.h"
 
-DAC sound;
+DAC sound(DAC_SOUND, 44);
 const uint8_t *playing;
 #endif
 
 void IO::begin() {
 #if defined(DAC_SOUND)
-	sound.begin(DAC_SOUND, 11127);
+	sound.begin(11127);
 	DBG_INI("sound");
 #else
 	DBG_INI("no sound");
@@ -31,9 +31,9 @@ uint8_t IO::in(uint16_t port) {
 	case 0:
 		return 0x0f;
 	case 1:
-		return _input.read_port1();
+		return _switches.port1();
 	case 2:
-		return _input.read_port2();
+		return _switches.port2();
 	case 3:
 		w = (_s1 << 8) + _s0;
 		return (w >> (8 - _soff)) & 0xff;
