@@ -18,8 +18,16 @@ void snes_input::poll() {
 	_p2_start = buttons & SNES::Y;
 
 	bool select = buttons & SNES::SELECT;
-	if (select && !_select_was_pressed)
-		_paused = !_paused;
+	uint32_t now = _machine->microseconds() * 1000;
 
-	_select_was_pressed = select;
+	if (select != _select_candidate) {
+		_select_candidate = select;
+		_select_changed_at = now;
+	}
+
+	if (select != _select_state && now - _select_changed_at >= DEBOUNCE_MS) {
+		_select_state = select;
+		if (_select_state)
+			_paused = !_paused;
+	}
 }

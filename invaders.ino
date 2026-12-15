@@ -6,7 +6,6 @@
 #include <i8080.h>
 #include <serial_checkpoint.h>
 
-#include "kbd_input.h"
 #include "io.h"
 #include "screen.h"
 #include "config.h"
@@ -27,6 +26,7 @@ prom h(romh, sizeof(romh));
 SNES snes_controller;
 snes_input input(snes_controller);
 #else
+#include "kbd_input.h"
 kbd_input input;
 ps2_raw_kbd kbd(input);
 #endif
